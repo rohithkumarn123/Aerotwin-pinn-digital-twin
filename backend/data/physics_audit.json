@@ -1,0 +1,8 @@
+{
+  "n_unseen_points": 5000,
+  "pde_residual_mse": 0.001209,
+  "pde_residual_mae": 0.016536,
+  "pde_residual_p95": 0.04816,
+  "pde_residual_max": 0.797991,
+  "checkpoint_loaded": true
+}
