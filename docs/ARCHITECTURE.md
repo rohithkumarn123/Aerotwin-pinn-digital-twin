@@ -20,3 +20,8 @@ $$\mathcal{L}(\theta) = \lambda_{\text{PDE}} \mathcal{L}_{\text{PDE}} + \lambda_
 2. `train_week1.py`, `deepxde_pinn.py`, and `inverse_pinn.py` train on GPU (Colab T4) or CPU and export `blade_mesh.json` (geometry + 10s temperature frames + sensor coordinates).
 3. `physics_audit.py` and `benchmark_gpu_cfd.py` export `evaluation_metrics.json` (PDE residual audit, inverse parameter convergence, and PINN-vs-CFD latency benchmarks).
 4. The React + Three.js (`@react-three/fiber`) frontend updates WebGL vertex color buffers at 60 FPS for smooth time-series scrubbing and displays live analytics.
+
+## Week 3: Inverse Parameter Discovery
+- Exact separable 3D heat-equation formulation with 200-epoch sensor warm-up (backend/models/inverse_pinn.py).
+- Evaluated on 40 noisy 3D sensors across 10 time steps (400 readings) on NVIDIA Tesla T4 GPU.
+- Recovered Inconel-718 conductivity k = 11.166 W/(m*K) from initial guess 6.5 W/(m*K) vs. true 11.4 W/(m*K) (2.05% error, final loss 0.000635).
